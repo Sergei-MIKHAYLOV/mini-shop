@@ -85,8 +85,12 @@ GROUP BY c.id, c.name;
 DROP VIEW IF EXISTS Top5_Products_Last_Month;
 
 CREATE OR REPLACE VIEW Top5_Products_Last_Month AS
-SELECT o.id AS order_id, p.name AS prod_name, cat.id AS cat_id, cat.name AS cat_name, cc.ancestor_id, cc.descendant_id, cc.depth,
-		parent_cat.ancestor_id AS par_cat_anc_id, parent_cat.descendant_id AS par_cat_desc_id, c.name AS prod_cat, oi.quantity, o.created_at
+SELECT o.id AS order_id, p.name AS prod_name,
+      cat.id AS cat_id, cat.name AS cat_name,
+      cc.ancestor_id, cc.descendant_id, cc.depth, 
+      parent_cat.ancestor_id AS par_cat_anc_id, 
+      parent_cat.descendant_id AS par_cat_desc_id, 
+      c.name AS prod_cat, oi.quantity, o.created_at
 FROM orders o 
 JOIN order_items oi ON o.id = oi.order_id
 JOIN products p ON oi.product_id = p.id
@@ -134,47 +138,47 @@ LIMIT 5;
 #### Структура проекта
 ```
 mini-shop/
-├── .env                     # Переменные окружения
-├── .gitignore               # Исключённые файлы
-├── .dockerignore            # Файлы, исключаемые при сборке Docker-образа
-├── docker-compose.yml       # Оркестрация сервисов: PostgreSQL, pgAdmin, FastAPI
-├── Dockerfile               # Описание сборки образа приложения (Python + uvicorn)
-├── entrypoint.sh            # Скрипт запуска: ожидание БД → загрузка мок-данных → запуск сервера
-├── requirements.txt         # Зависимости Python
-├── main.py                  # Точка входа: инициализация FastAPI и подключение роутеров
-├── README.md                # Документация проекта
-│
-├── api/
-│   └── order_service.py     # Эндпоинты REST API: /orders/{id}/items
-│
-├── config/
-│   └── config.py            # Загрузка конфигурации из .env
-│
-├── db/
-│   ├── __init__.py          
-│   ├── database.py          # Создание engine и AsyncSession
-│   └── models.py            # ORM-модели
-│
-├── mock-data/               # Тестовые данные
-│   ├── categories.csv
-│   ├── categories_closure.csv
-│   ├── customers.csv
-│   ├── order_items.csv
-│   ├── orders.csv
-│   ├── products.csv
-│   └── refresh_orders.ipynb  # Jupyter Notebook для обновления дат
-│
-│
-└── utils/
-    ├── __init__.py         
-    └── csv_loader.py       # Синхронная загрузка мок-данных из CSV
+   ├── .env                     # Переменные окружения
+   ├── .gitignore               # Исключённые файлы
+   ├── .dockerignore            # Файлы, исключаемые при сборке Docker-образа
+   ├── docker-compose.yml       # Оркестрация сервисов: PostgreSQL, pgAdmin, FastAPI
+   ├── Dockerfile               # Описание сборки образа приложения (Python + uvicorn)
+   ├── entrypoint.sh            # Скрипт запуска: ожидание БД → загрузка мок-данных → запуск сервера
+   ├── requirements.txt         # Зависимости Python
+   ├── main.py                  # Точка входа: инициализация FastAPI и подключение роутеров
+   ├── README.md                # Документация проекта
+   │
+   ├── api/
+   │   └── order_service.py     # Эндпоинты REST API: /orders/{id}/items
+   │
+   ├── config/
+   │   └── config.py            # Загрузка конфигурации из .env
+   │
+   ├── db/
+   │   ├── __init__.py          
+   │   ├── database.py          # Создание engine и AsyncSession
+   │   └── models.py            # ORM-модели
+   │
+   ├── mock-data/               # Тестовые данные
+   │   ├── categories.csv
+   │   ├── categories_closure.csv
+   │   ├── customers.csv
+   │   ├── order_items.csv
+   │   ├── orders.csv
+   │   ├── products.csv
+   │   └── refresh_orders.ipynb  # Jupyter Notebook для обновления дат
+   │
+   │
+   └── utils/
+      ├── __init__.py         
+      └── csv_loader.py       # Синхронная загрузка мок-данных из CSV
 ```
 
 #### Запуск проекта
 
 1. Клонировать репозиторий:
    ```bash
-   git clone https://github.com/Sergei-MIKHAYLOV/mini-shop
+   git clone https://github.com/Sergei-MIKHAYLOV/mini-shop.git
    cd mini-shop
    ```
 
