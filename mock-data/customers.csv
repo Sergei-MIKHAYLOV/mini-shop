@@ -1,0 +1,6 @@
+﻿name,family_name,patronimic,email,postal_code,country,region,city,street,building,created_at,updated_at,is_active
+Иван,Иванов,Иванович,ivan@ivanovo.com,,,,Иваново,Ивановская,15,2025-12-01 00:00:00+03,,true
+Петр,Петров,Петрович,peter@petrozavodsk.ru,,,,Петрозаводск,Петровская,23,2025-12-01 00:00:00+03,,true
+Сидор,Сидоров,Сидорович,sidor@sidorenki.net,,,,Сидоренки,Сидоровская,8,2025-12-01 00:00:00+03,,true
+Анна,Антипова,Александровна,anna@antonovka.org,,,,Антоновка,Антоновская,42,2025-12-01 00:00:00+03,,true
+Екатерина,Евдокимова,Евдокимовна,ekaterina@evdokimovo.gov,,,,Евдокимово,Евдокимовская,37,2025-12-01 00:00:00+03,,true
